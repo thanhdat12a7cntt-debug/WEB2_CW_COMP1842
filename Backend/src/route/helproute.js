@@ -1,18 +1,21 @@
-import express from 'express';
-import { createHelp, getAllHelp, updateHelp, deleteHelp, getAllHelpById } 
-from '../Controller/HelpControllers.js';
-import verifyToken from "../Middleware/VerifyToken.js";
-import isAdmin from "../Middleware/isAdmin.js";
+import express from "express";
+import {
+  createHelp,
+  getAllHelp,
+  updateHelp,
+  deleteHelp,
+  getAllHelpById,
+} from "../Controller/HelpControllers.js";
 
 const router = express.Router();
 
 // User + Admin xem
-router.get("/", verifyToken, getAllHelp);
-router.get("/:id", verifyToken, getAllHelpById);
+router.get("/", getAllHelp);
+router.get("/:id", getAllHelpById);
 
 // Chỉ Admin
-router.post("/", verifyToken, isAdmin, createHelp);
-router.put("/:id", verifyToken, isAdmin, updateHelp);
-router.delete("/:id", verifyToken, isAdmin, deleteHelp);
+router.post("/", createHelp);
+router.put("/:id", updateHelp);
+router.delete("/:id", deleteHelp);
 
 export default router;
